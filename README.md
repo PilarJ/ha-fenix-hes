@@ -156,6 +156,16 @@ ruff check . && ruff format --check .
 Tests use a mocked Modbus client; no device is needed. The register map lives in
 [`custom_components/fenix_hes/registers.py`](custom_components/fenix_hes/registers.py).
 
+## Releasing
+
+HACS installs the newest **regular** GitHub release (pre-releases are hidden), so every
+version is published by tag:
+
+1. Bump `version` in `custom_components/fenix_hes/manifest.json`, commit and push to `main`.
+2. Tag and push: `git tag v0.1.1 && git push origin v0.1.1`.
+3. The *Release* workflow fails if the tag and `manifest.json` version differ, otherwise
+   it creates a regular release with generated notes.
+
 ## Known open points (need a real device)
 
 * Descriptions in the vendor table carry typos (`mppt*_Iin` "[V]", `grid_P*` "[kW]"); units A / W are used.
