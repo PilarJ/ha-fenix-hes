@@ -8,7 +8,7 @@ hybrid station, using the Modbus register map v2.3 published by the vendor.
 > vendor's public Modbus document and has **not yet been tested on a real device**.
 > Writing to a battery system can change how your installation behaves. Use at your own
 > risk; read [Writing](#writing-to-the-hes-risky) first.
-> Vendor register documentation: <https://www.fenixgroup.cz/> (ask the vendor for
+> Vendor register documentation: <https://www.fenixgroup.cz/> / <https://www.aers.cz/> (ask the vendor for
 > "Komunikační protokol Modbus stanice HES"). The PDF is not included here.
 
 [Česky níže / Czech section below](#česky)
