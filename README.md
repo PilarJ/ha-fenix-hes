@@ -64,7 +64,7 @@ does not allow it). **Options** (⚙): scan interval (default 10 s, 2–3600) an
   limit (number); mode UPS/ECO/WINTER (select); station ON/OFF, grid export, night
   tariff charging, direct charge/discharge, output/input limitation, AC coupling
   (switch).
-* **Service** `fenix_hes.set_external_grid_current` for `ExtGridCurrL1–L3`.
+* **Services:** `fenix_hes.set_external_grid_current` for `ExtGridCurrL1–L3` (risky, opt-in) and `fenix_hes.dump_registers` (read-only raw dump for debugging).
 
 Signs follow the vendor document and are **not inverted**: grid power `+` = import, `-`
 = export; battery power/current `+` = discharging, `-` = charging; inverter `+` =
@@ -109,16 +109,41 @@ data:
 | Setting does nothing | HES not in third-party control mode, or cloud overwrote it |
 | Some sensors *unavailable* | optional blocks (spot level, writable registers) not supported by your firmware; main block is mandatory |
 
-Enable debug logging:
+See [Reporting issues / remote debugging](#reporting-issues--remote-debugging) for debug logs, diagnostics and the raw register dump.
 
-```yaml
-logger:
-  logs:
-    custom_components.fenix_hes: debug
-    pymodbus: debug
-```
+## Reporting issues / remote debugging
 
-and attach the integration's **Download diagnostics** to issues (host/port redacted).
+When something does not work (or to help tune the register map), please send:
+
+1. **Debug log.** Add to `configuration.yaml`, restart (or use *Settings → System → Logs →
+   Enable debug logging* on the integration), reproduce the problem, then download the
+   log from *Settings → System → Logs → Download full log*:
+
+   ```yaml
+   logger:
+     default: warning
+     logs:
+       custom_components.fenix_hes: debug
+       pymodbus: debug
+   ```
+
+2. **Diagnostics file.** *Settings → Devices & services → FENIX HES → ⋮ → Download
+   diagnostics.* It contains the config (host / serial port redacted), options, decoded
+   values **and a fresh raw register dump**.
+3. **Raw register dump (optional, standalone).** *Developer tools → Actions →
+   `fenix_hes.dump_registers`*, pick the device, *Perform action*. The response shows
+   every register as a raw unsigned 16-bit word (e.g. `"36": 64536` is `0xFC18` = -1000
+   = -100 A for `cha_Ibat`) and is also written to the log at INFO level. The dump
+   covers addresses 0-57, the **undocumented 58-67**, 68 and 1000-1024. It uses only
+   Modbus function 0x03 (read), never writes, so it is safe on a running system.
+   Unreadable addresses show `error: ...`.
+4. A description of what the station shows on its own display / in the cloud at the
+   same moment (SOC, power), the HES firmware if you know it, your connection type
+   and gateway model.
+
+Please check the files for anything private before posting publicly (the diagnostics
+redact the host; the log can contain your IP address).
+Open issues at <https://github.com/PilarJ/ha-fenix-hes/issues>.
 
 ## Development
 
@@ -159,6 +184,8 @@ stanice: **[docs/hardware.md](docs/hardware.md#česky)**.
 **Instalace:** HACS → vlastní repozitář (kategorie *Integration*) → FENIX HES → restart →
 *Přidat integraci*. Zvolíte typ připojení (Modbus TCP brána / RTU přes TCP / sériový
 port), adresu, Modbus ID a interval čtení.
+
+**Hlášení chyb / ladění na dálku:** viz [Reporting issues / remote debugging](#reporting-issues--remote-debugging) – zapněte debug log pro `custom_components.fenix_hes`, stáhněte *Diagnostika* a případně spusťte službu `fenix_hes.dump_registers` (jen čtení, vypíše i nedokumentované registry 58–67).
 
 **Zápis:** všechny zapisovatelné entity jsou ve výchozím stavu **vypnuté**. Rizikové
 (přímé řízení, vypínač stanice, externí proud sítě) vyžadují v nastavení integrace

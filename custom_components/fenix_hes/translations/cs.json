@@ -361,6 +361,16 @@
           "description": "Proud L3 (A)"
         }
       }
+    },
+    "dump_registers": {
+      "name": "Výpis registrů",
+      "description": "Čistě čtecí surový výpis dokumentovaných i nedokumentovaných (58–67) registrů, vrací se jako odpověď a zapíše do logu. Přiložte ho k hlášení chyby.",
+      "fields": {
+        "device_id": {
+          "name": "Zařízení",
+          "description": "Zařízení"
+        }
+      }
     }
   }
 }

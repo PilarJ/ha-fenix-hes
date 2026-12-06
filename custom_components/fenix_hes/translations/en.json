@@ -361,6 +361,16 @@
           "description": "Current L3 (A)"
         }
       }
+    },
+    "dump_registers": {
+      "name": "Dump registers",
+      "description": "Read-only raw dump of the documented and undocumented (58-67) registers, returned as response and written to the log. Attach it to issue reports.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Device"
+        }
+      }
     }
   }
 }

@@ -216,3 +216,30 @@ async def test_unload(hass, fake_client, entry):
     assert entry.state is ConfigEntryState.NOT_LOADED
     assert fake_client.closed
     assert not hass.services.has_service(DOMAIN, "set_external_grid_current")
+
+
+async def test_dump_registers_service_and_diagnostics(hass, fake_client, entry):
+    await _setup(hass, entry)
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, entry.entry_id)})
+    result = await hass.services.async_call(
+        DOMAIN,
+        "dump_registers",
+        {"device_id": device.id},
+        blocking=True,
+        return_response=True,
+    )
+    registers = result["registers"]
+    assert registers["36"] == 0xFC18  # cha_ibat
+    assert "60" in registers  # undocumented gap is read
+    assert "1000" in registers and "68" in registers
+    assert fake_client.writes == []  # reads only
+    diag = await async_get_config_entry_diagnostics(hass, entry)
+    assert diag["raw_registers"]["36"] == 0xFC18
+
+
+async def test_dump_falls_back_to_single_registers(hass, fake_client, entry):
+    await _setup(hass, entry)
+    fake_client.failing_addresses = {58}
+    dump = await entry.runtime_data.async_dump_registers()
+    assert dump["58"].startswith("error")
+    assert dump["59"] == 0

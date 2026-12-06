@@ -24,4 +24,6 @@ async def async_get_config_entry_diagnostics(
         "options": dict(entry.options),
         "last_update_success": coordinator.last_update_success,
         "data": coordinator.data,
+        # Live read-only dump (function 0x03), includes undocumented 58-67.
+        "raw_registers": await coordinator.async_dump_registers(),
     }

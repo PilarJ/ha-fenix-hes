@@ -30,6 +30,9 @@ from .registers import (
 
 _LOGGER = logging.getLogger(__name__)
 
+# (start, count) ranges for the raw dump; 58-67 are undocumented
+DUMP_RANGES = ((0, 58), (58, 10), (68, 1), (1000, 25))
+
 # derived key -> keys whose sum it is
 DERIVED_SUMS: dict[str, tuple[str, ...]] = {
     "pv_power": ("mppt1_pin", "mppt2_pin"),
@@ -116,3 +119,27 @@ class FenixHesCoordinator(DataUpdateCoordinator[dict[str, float]]):
             )
         }
         self.async_set_updated_data({**self.data, **written})
+
+    async def async_dump_registers(self) -> dict[str, int | str]:
+        """Read-only raw dump (function 0x03 only) for remote debugging.
+
+        Covers the documented ranges plus the undocumented gap 58-67. Reading is
+        side-effect free; a failing range is retried register by register and
+        unreadable addresses are reported as an error string.
+        """
+        dump: dict[str, int | str] = {}
+        for start, count in DUMP_RANGES:
+            try:
+                words = await self.client.read_registers(start, count)
+                dump.update({str(start + i): w for i, w in enumerate(words)})
+                continue
+            except FenixHesError:
+                pass
+            for address in range(start, start + count):
+                try:
+                    dump[str(address)] = (await self.client.read_registers(address, 1))[
+                        0
+                    ]
+                except FenixHesError as err:
+                    dump[str(address)] = f"error: {err}"
+        return dump
