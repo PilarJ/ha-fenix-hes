@@ -1,0 +1,31 @@
+set_external_grid_current:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: fenix_hes
+    l1:
+      required: true
+      selector:
+        number:
+          min: -100
+          max: 100
+          step: 0.1
+          unit_of_measurement: A
+    l2:
+      required: true
+      selector:
+        number:
+          min: -100
+          max: 100
+          step: 0.1
+          unit_of_measurement: A
+    l3:
+      required: true
+      selector:
+        number:
+          min: -100
+          max: 100
+          step: 0.1
+          unit_of_measurement: A

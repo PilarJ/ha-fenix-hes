@@ -1,0 +1,366 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Způsob připojení",
+        "menu_options": {
+          "tcp": "Modbus TCP brána",
+          "rtu_over_tcp": "RTU přes TCP (transparentní RS-485 převodník)",
+          "serial": "Sériový port na tomto zařízení (USB-RS485)"
+        }
+      },
+      "tcp": {
+        "title": "Modbus TCP brána",
+        "description": "Brána musí mluvit Modbus TCP (pro HES ho převádí na RTU).",
+        "data": {
+          "host": "Hostitel / IP adresa",
+          "port": "TCP port",
+          "slave_id": "Modbus ID (2–247, 1 není povoleno)"
+        }
+      },
+      "rtu_over_tcp": {
+        "title": "RTU přes TCP (transparentní RS-485 převodník)",
+        "description": "Převodník musí přeposílat surové RTU rámce (transparentní režim).",
+        "data": {
+          "host": "Hostitel / IP adresa",
+          "port": "TCP port",
+          "slave_id": "Modbus ID (2–247, 1 není povoleno)"
+        }
+      },
+      "serial": {
+        "title": "Sériový port na tomto zařízení (USB-RS485)",
+        "data": {
+          "serial_port": "Sériový port",
+          "slave_id": "Modbus ID (2–247, 1 není povoleno)",
+          "baudrate": "Přenosová rychlost",
+          "parity": "Parita",
+          "stopbits": "Stop bity"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit nebo HES neodpovídá. Zkontrolujte zapojení, Modbus ID, rychlost a režim brány."
+    },
+    "abort": {
+      "already_configured": "Tato stanice je již nastavena."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Rizikové registry přepnou HES do přímého řízení nebo vypnou stanici. Nejdřív si přečtěte README.",
+        "data": {
+          "scan_interval": "Interval čtení (sekundy)",
+          "allow_risky_writes": "Povolit rizikové zápisy (přímé řízení, vypínač stanice, externí proud sítě)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mppt1_uin": {
+        "name": "MPPT1 vstupní napětí"
+      },
+      "mppt1_iin": {
+        "name": "MPPT1 vstupní proud"
+      },
+      "mppt1_pin": {
+        "name": "MPPT1 vstupní výkon"
+      },
+      "mppt1_t": {
+        "name": "MPPT1 teplota chladiče"
+      },
+      "mppt2_uin": {
+        "name": "MPPT2 vstupní napětí"
+      },
+      "mppt2_iin": {
+        "name": "MPPT2 vstupní proud"
+      },
+      "mppt2_pin": {
+        "name": "MPPT2 vstupní výkon"
+      },
+      "mppt2_t": {
+        "name": "MPPT2 teplota chladiče"
+      },
+      "grid_ul1": {
+        "name": "Síť – napětí L1"
+      },
+      "grid_il1": {
+        "name": "Síť – proud L1"
+      },
+      "grid_pl1": {
+        "name": "Síť – výkon L1"
+      },
+      "grid_ul2": {
+        "name": "Síť – napětí L2"
+      },
+      "grid_il2": {
+        "name": "Síť – proud L2"
+      },
+      "grid_pl2": {
+        "name": "Síť – výkon L2"
+      },
+      "grid_ul3": {
+        "name": "Síť – napětí L3"
+      },
+      "grid_il3": {
+        "name": "Síť – proud L3"
+      },
+      "grid_pl3": {
+        "name": "Síť – výkon L3"
+      },
+      "load_ul1": {
+        "name": "Zátěž – napětí L1"
+      },
+      "load_il1": {
+        "name": "Zátěž – proud L1"
+      },
+      "load_pl1": {
+        "name": "Zátěž – výkon L1"
+      },
+      "load_ul2": {
+        "name": "Zátěž – napětí L2"
+      },
+      "load_il2": {
+        "name": "Zátěž – proud L2"
+      },
+      "load_pl2": {
+        "name": "Zátěž – výkon L2"
+      },
+      "load_ul3": {
+        "name": "Zátěž – napětí L3"
+      },
+      "load_il3": {
+        "name": "Zátěž – proud L3"
+      },
+      "load_pl3": {
+        "name": "Zátěž – výkon L3"
+      },
+      "inv_us": {
+        "name": "Napětí na vstupu měniče (sdružené)"
+      },
+      "inv_il1": {
+        "name": "Proud měniče L1"
+      },
+      "inv_pl1": {
+        "name": "Výkon měniče L1"
+      },
+      "inv_il2": {
+        "name": "Proud měniče L2"
+      },
+      "inv_pl2": {
+        "name": "Výkon měniče L2"
+      },
+      "inv_il3": {
+        "name": "Proud měniče L3"
+      },
+      "inv_pl3": {
+        "name": "Výkon měniče L3"
+      },
+      "inv_t": {
+        "name": "Teplota chladiče měniče"
+      },
+      "cha_soc": {
+        "name": "Nabití baterie (SOC)"
+      },
+      "cha_ubat": {
+        "name": "Napětí baterie"
+      },
+      "cha_ibat": {
+        "name": "Proud baterie"
+      },
+      "cha_pbat": {
+        "name": "Výkon baterie"
+      },
+      "cha_t": {
+        "name": "Teplota chladiče nabíječe"
+      },
+      "bms1_soc": {
+        "name": "SOC packu 1"
+      },
+      "bms1_t": {
+        "name": "Teplota packu 1"
+      },
+      "bms2_soc": {
+        "name": "SOC packu 2"
+      },
+      "bms2_t": {
+        "name": "Teplota packu 2"
+      },
+      "bms3_soc": {
+        "name": "SOC packu 3"
+      },
+      "bms3_t": {
+        "name": "Teplota packu 3"
+      },
+      "bms4_soc": {
+        "name": "SOC packu 4"
+      },
+      "bms4_t": {
+        "name": "Teplota packu 4"
+      },
+      "bms5_soc": {
+        "name": "SOC packu 5"
+      },
+      "bms5_t": {
+        "name": "Teplota packu 5"
+      },
+      "bms6_soc": {
+        "name": "SOC packu 6"
+      },
+      "bms6_t": {
+        "name": "Teplota packu 6"
+      },
+      "pv_power": {
+        "name": "Výkon FVE (MPPT1 + MPPT2)"
+      },
+      "grid_power": {
+        "name": "Výkon sítě (součet fází)"
+      },
+      "load_power": {
+        "name": "Výkon zátěže (součet fází)"
+      },
+      "inverter_power": {
+        "name": "Výkon měniče (součet fází)"
+      },
+      "datetime": {
+        "name": "Čas zařízení (UTC)"
+      },
+      "spot_level": {
+        "name": "Spotový level"
+      },
+      "status": {
+        "name": "Stav",
+        "state": {
+          "run": "Provoz",
+          "off": "Vypnuto",
+          "sleep": "Spánek",
+          "error": "Chyba"
+        }
+      },
+      "mode": {
+        "name": "Režim",
+        "state": {
+          "ups": "UPS",
+          "eco": "ECO",
+          "winter": "Zima"
+        }
+      }
+    },
+    "binary_sensor": {
+      "km1_info": {
+        "name": "Objekt připojen k distribuční síti (KM1)"
+      },
+      "km2_info": {
+        "name": "Měnič připojen k síti (KM2)"
+      },
+      "hdo1_info": {
+        "name": "Nízký tarif (HDO1)"
+      },
+      "hdo2_info": {
+        "name": "Zakázaná dodávka do sítě (HDO2)"
+      }
+    },
+    "number": {
+      "soc_lim_a": {
+        "name": "Mez SOC A – začátek nouzového dobíjení"
+      },
+      "soc_lim_b": {
+        "name": "Mez SOC B – konec dobíjení z denního proudu"
+      },
+      "soc_lim_c": {
+        "name": "Mez SOC C – udržované z nočního proudu"
+      },
+      "soc_lim_d": {
+        "name": "Mez SOC D – začátek dotace zátěže"
+      },
+      "soc_lim_e": {
+        "name": "Mez SOC E – plná dotace zátěže"
+      },
+      "soc_lim_f": {
+        "name": "Mez SOC F – vypnutí ostrovního režimu pod"
+      },
+      "soc_lim_g": {
+        "name": "Mez SOC G – spodní mez pro prodej (spot / přímé vybíjení)"
+      },
+      "soc_lim_h": {
+        "name": "Mez SOC H – horní mez pro nákup (spot / přímé nabíjení)"
+      },
+      "lim_fvybijenidositeperc": {
+        "name": "Výkon vybíjení do sítě"
+      },
+      "lim_fnabijenizesiteperc": {
+        "name": "Výkon nabíjení ze sítě"
+      },
+      "curroutlimitplus": {
+        "name": "Max. fázový proud – nabíjení ze sítě"
+      },
+      "curroutlimitminus": {
+        "name": "Max. fázový proud – vybíjení do sítě"
+      },
+      "lim_gridinmax": {
+        "name": "Limit přetoků do sítě"
+      }
+    },
+    "switch": {
+      "par_switch": {
+        "name": "Zapnutí stanice (ON/OFF)"
+      },
+      "par_gridoverflow": {
+        "name": "Přetoky do sítě povoleny"
+      },
+      "par_hdo": {
+        "name": "Nabíjení v nízkém tarifu"
+      },
+      "limitation_out": {
+        "name": "Limitace výstupního výkonu na nulu"
+      },
+      "limitation_in": {
+        "name": "Limitace vstupního výkonu na nulu"
+      },
+      "par_uvybijenidositeen": {
+        "name": "Přímé vybíjení do sítě"
+      },
+      "par_unabijenizesiteen": {
+        "name": "Přímé nabíjení ze sítě"
+      },
+      "par_accenable": {
+        "name": "AC coupling"
+      }
+    },
+    "select": {
+      "mode_setting": {
+        "name": "Nastavení režimu",
+        "state": {
+          "ups": "UPS",
+          "eco": "ECO",
+          "winter": "Zima"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_external_grid_current": {
+      "name": "Nastavit externí proud sítě",
+      "description": "Zapíše ExtGridCurrL1–L3 (z externího měřiče) do HES. Vyžaduje 'Povolit rizikové zápisy'. Hodnoty jsou volatilní, zapisujte pravidelně.",
+      "fields": {
+        "device_id": {
+          "name": "Zařízení",
+          "description": "Zařízení"
+        },
+        "l1": {
+          "name": "Proud L1",
+          "description": "Proud L1 (A)"
+        },
+        "l2": {
+          "name": "Proud L2",
+          "description": "Proud L2 (A)"
+        },
+        "l3": {
+          "name": "Proud L3",
+          "description": "Proud L3 (A)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connection type",
+        "menu_options": {
+          "tcp": "Modbus TCP gateway",
+          "rtu_over_tcp": "RTU over TCP (transparent RS-485 bridge)",
+          "serial": "Serial port on this host (USB-RS485)"
+        }
+      },
+      "tcp": {
+        "title": "Modbus TCP gateway",
+        "description": "Gateway must speak Modbus TCP (it converts to RTU for the HES).",
+        "data": {
+          "host": "Host / IP address",
+          "port": "TCP port",
+          "slave_id": "Modbus ID (2–247, 1 is not allowed)"
+        }
+      },
+      "rtu_over_tcp": {
+        "title": "RTU over TCP (transparent RS-485 bridge)",
+        "description": "Bridge must forward raw RTU frames (transparent mode).",
+        "data": {
+          "host": "Host / IP address",
+          "port": "TCP port",
+          "slave_id": "Modbus ID (2–247, 1 is not allowed)"
+        }
+      },
+      "serial": {
+        "title": "Serial port on this host (USB-RS485)",
+        "data": {
+          "serial_port": "Serial port",
+          "slave_id": "Modbus ID (2–247, 1 is not allowed)",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect or no valid answer from the HES. Check wiring, Modbus ID, baud rate and gateway mode."
+    },
+    "abort": {
+      "already_configured": "This station is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Risky registers switch the HES to direct control or switch the station. Read the README first.",
+        "data": {
+          "scan_interval": "Scan interval (seconds)",
+          "allow_risky_writes": "Allow risky writes (direct control, power switch, external grid current)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mppt1_uin": {
+        "name": "MPPT1 input voltage"
+      },
+      "mppt1_iin": {
+        "name": "MPPT1 input current"
+      },
+      "mppt1_pin": {
+        "name": "MPPT1 input power"
+      },
+      "mppt1_t": {
+        "name": "MPPT1 heatsink temperature"
+      },
+      "mppt2_uin": {
+        "name": "MPPT2 input voltage"
+      },
+      "mppt2_iin": {
+        "name": "MPPT2 input current"
+      },
+      "mppt2_pin": {
+        "name": "MPPT2 input power"
+      },
+      "mppt2_t": {
+        "name": "MPPT2 heatsink temperature"
+      },
+      "grid_ul1": {
+        "name": "Grid voltage L1"
+      },
+      "grid_il1": {
+        "name": "Grid current L1"
+      },
+      "grid_pl1": {
+        "name": "Grid power L1"
+      },
+      "grid_ul2": {
+        "name": "Grid voltage L2"
+      },
+      "grid_il2": {
+        "name": "Grid current L2"
+      },
+      "grid_pl2": {
+        "name": "Grid power L2"
+      },
+      "grid_ul3": {
+        "name": "Grid voltage L3"
+      },
+      "grid_il3": {
+        "name": "Grid current L3"
+      },
+      "grid_pl3": {
+        "name": "Grid power L3"
+      },
+      "load_ul1": {
+        "name": "Load voltage L1"
+      },
+      "load_il1": {
+        "name": "Load current L1"
+      },
+      "load_pl1": {
+        "name": "Load power L1"
+      },
+      "load_ul2": {
+        "name": "Load voltage L2"
+      },
+      "load_il2": {
+        "name": "Load current L2"
+      },
+      "load_pl2": {
+        "name": "Load power L2"
+      },
+      "load_ul3": {
+        "name": "Load voltage L3"
+      },
+      "load_il3": {
+        "name": "Load current L3"
+      },
+      "load_pl3": {
+        "name": "Load power L3"
+      },
+      "inv_us": {
+        "name": "Inverter input voltage (line-to-line)"
+      },
+      "inv_il1": {
+        "name": "Inverter current L1"
+      },
+      "inv_pl1": {
+        "name": "Inverter power L1"
+      },
+      "inv_il2": {
+        "name": "Inverter current L2"
+      },
+      "inv_pl2": {
+        "name": "Inverter power L2"
+      },
+      "inv_il3": {
+        "name": "Inverter current L3"
+      },
+      "inv_pl3": {
+        "name": "Inverter power L3"
+      },
+      "inv_t": {
+        "name": "Inverter heatsink temperature"
+      },
+      "cha_soc": {
+        "name": "Battery state of charge"
+      },
+      "cha_ubat": {
+        "name": "Battery voltage"
+      },
+      "cha_ibat": {
+        "name": "Battery current"
+      },
+      "cha_pbat": {
+        "name": "Battery power"
+      },
+      "cha_t": {
+        "name": "Charger heatsink temperature"
+      },
+      "bms1_soc": {
+        "name": "Pack 1 state of charge"
+      },
+      "bms1_t": {
+        "name": "Pack 1 temperature"
+      },
+      "bms2_soc": {
+        "name": "Pack 2 state of charge"
+      },
+      "bms2_t": {
+        "name": "Pack 2 temperature"
+      },
+      "bms3_soc": {
+        "name": "Pack 3 state of charge"
+      },
+      "bms3_t": {
+        "name": "Pack 3 temperature"
+      },
+      "bms4_soc": {
+        "name": "Pack 4 state of charge"
+      },
+      "bms4_t": {
+        "name": "Pack 4 temperature"
+      },
+      "bms5_soc": {
+        "name": "Pack 5 state of charge"
+      },
+      "bms5_t": {
+        "name": "Pack 5 temperature"
+      },
+      "bms6_soc": {
+        "name": "Pack 6 state of charge"
+      },
+      "bms6_t": {
+        "name": "Pack 6 temperature"
+      },
+      "pv_power": {
+        "name": "PV power (MPPT1 + MPPT2)"
+      },
+      "grid_power": {
+        "name": "Grid power (sum of phases)"
+      },
+      "load_power": {
+        "name": "Load power (sum of phases)"
+      },
+      "inverter_power": {
+        "name": "Inverter power (sum of phases)"
+      },
+      "datetime": {
+        "name": "Device clock (UTC)"
+      },
+      "spot_level": {
+        "name": "Spot level"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "run": "Run",
+          "off": "Off",
+          "sleep": "Sleep",
+          "error": "Error"
+        }
+      },
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "ups": "UPS",
+          "eco": "ECO",
+          "winter": "Winter"
+        }
+      }
+    },
+    "binary_sensor": {
+      "km1_info": {
+        "name": "Building connected to grid (KM1)"
+      },
+      "km2_info": {
+        "name": "Inverter connected to grid (KM2)"
+      },
+      "hdo1_info": {
+        "name": "Low tariff (HDO1)"
+      },
+      "hdo2_info": {
+        "name": "Grid feed-in prohibited (HDO2)"
+      }
+    },
+    "number": {
+      "soc_lim_a": {
+        "name": "SOC limit A – start of emergency charging"
+      },
+      "soc_lim_b": {
+        "name": "SOC limit B – end of daytime charging"
+      },
+      "soc_lim_c": {
+        "name": "SOC limit C – maintained from night tariff"
+      },
+      "soc_lim_d": {
+        "name": "SOC limit D – start of load support"
+      },
+      "soc_lim_e": {
+        "name": "SOC limit E – full load support"
+      },
+      "soc_lim_f": {
+        "name": "SOC limit F – island mode off below"
+      },
+      "soc_lim_g": {
+        "name": "SOC limit G – spot/direct sale lower limit"
+      },
+      "soc_lim_h": {
+        "name": "SOC limit H – spot/direct purchase upper limit"
+      },
+      "lim_fvybijenidositeperc": {
+        "name": "Discharge-to-grid power"
+      },
+      "lim_fnabijenizesiteperc": {
+        "name": "Charge-from-grid power"
+      },
+      "curroutlimitplus": {
+        "name": "Max phase current – charging from grid"
+      },
+      "curroutlimitminus": {
+        "name": "Max phase current – discharging to grid"
+      },
+      "lim_gridinmax": {
+        "name": "Grid export limit"
+      }
+    },
+    "switch": {
+      "par_switch": {
+        "name": "Station power (ON/OFF)"
+      },
+      "par_gridoverflow": {
+        "name": "Grid export allowed"
+      },
+      "par_hdo": {
+        "name": "Night tariff charging"
+      },
+      "limitation_out": {
+        "name": "Limit output power to zero"
+      },
+      "limitation_in": {
+        "name": "Limit input power to zero"
+      },
+      "par_uvybijenidositeen": {
+        "name": "Direct discharge to grid"
+      },
+      "par_unabijenizesiteen": {
+        "name": "Direct charge from grid"
+      },
+      "par_accenable": {
+        "name": "AC coupling"
+      }
+    },
+    "select": {
+      "mode_setting": {
+        "name": "Mode setting",
+        "state": {
+          "ups": "UPS",
+          "eco": "ECO",
+          "winter": "Winter"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_external_grid_current": {
+      "name": "Set external grid current",
+      "description": "Write ExtGridCurrL1–L3 (measured by an external meter) into the HES. Requires 'Allow risky writes'. Values are volatile; repeat regularly.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "Device"
+        },
+        "l1": {
+          "name": "Current L1",
+          "description": "Current L1 (A)"
+        },
+        "l2": {
+          "name": "Current L2",
+          "description": "Current L2 (A)"
+        },
+        "l3": {
+          "name": "Current L3",
+          "description": "Current L3 (A)"
+        }
+      }
+    }
+  }
+}
