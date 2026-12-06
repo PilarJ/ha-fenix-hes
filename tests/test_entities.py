@@ -43,7 +43,10 @@ async def _enable(hass, entry, platform, key):
 async def test_sensor_states(hass, fake_client, entry):
     await _setup(hass, entry)
     assert entry.state is ConfigEntryState.LOADED
-    state = lambda key: hass.states.get(_entity_id(hass, entry, "sensor", key))
+
+    def state(key):
+        return hass.states.get(_entity_id(hass, entry, "sensor", key))
+
     assert state("cha_ibat").state == "-100.0"
     assert state("cha_ibat").attributes["unit_of_measurement"] == "A"
     assert state("cha_soc").state == "64"
@@ -69,9 +72,10 @@ async def test_unknown_status_code_is_unknown_with_raw(hass, fake_client, entry)
 
 async def test_binary_sensors(hass, fake_client, entry):
     await _setup(hass, entry)
-    on = lambda key: (
-        hass.states.get(_entity_id(hass, entry, "binary_sensor", key)).state
-    )
+
+    def on(key):
+        return hass.states.get(_entity_id(hass, entry, "binary_sensor", key)).state
+
     assert on("km1_info") == "on"
     assert on("km2_info") == "off"
     assert on("hdo1_info") == "on"
